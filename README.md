@@ -36,8 +36,8 @@ issue-classifier/
 │   │   ├── tfidf_features.py  # TF-IDF extraction
 │   │   └── metadata_features.py # Metadata feature extraction
 │   ├── models/                 # Model implementations
-│   │   ├── traditional.py     # Traditional ML (RF, SVM, etc.)
-│   │   └── deep_learning.py   # Sentence Transformers
+│   │   ├── traditional.py     # Traditional ML (Random Forest, Naive Bayes)
+│   │   └── deep_learning.py   # Sentence Transformers + Logistic Regression
 │   ├── evaluation/             # Evaluation metrics
 │   │   └── metrics.py         # Multi-label metrics calculation
 │   ├── visualization/          # Results visualization
@@ -50,7 +50,7 @@ issue-classifier/
 ├── output/                     # Results and visualizations
 ├── models/                     # Saved model checkpoints
 ├── docs/                       # Documentation and report
-│   └── report.tex             # LaTeX project report
+│   └── issue_Report_Classification_Adam_Bouafia.pdf             # project report
 ├── main.py                     # Main entry point for CLI execution
 ├── requirements.txt            # Python dependencies
 └── README.md                   # This file
@@ -70,12 +70,10 @@ The abstraction layer (`src/data/storage.py`) allows switching between persisten
 
 #### Traditional Machine Learning:
 - Random Forest Classifier
-- Support Vector Machine (SVM)
-- Logistic Regression
 - Naive Bayes
 
 #### Deep Learning:
-- Sentence Transformers (baseline comparison)
+- Sentence Transformers with Logistic Regression (all-MiniLM-L6-v2)
 - Pre-trained embeddings for semantic understanding
 
 ### Feature Engineering
@@ -112,7 +110,7 @@ Multi-label classification metrics:
 
 1. **Clone the repository**:
 ```bash
-git clone <repository-url>
+git clone https://github.com/adam-bouafia/-Issue-Report-Classification.git
 cd issue-classifier
 ```
 
@@ -145,7 +143,7 @@ python main.py
 Run specific algorithms:
 
 ```bash
-python main.py --algorithms random_forest svm
+python main.py --algorithms random_forest naive_bayes
 ```
 
 Run with k-fold cross-validation:
@@ -302,17 +300,6 @@ git commit -m "Implement Random Forest classifier with hyperparameter tuning"
 git push origin main
 ```
 
-## Report
-
-The project report is written in LaTeX and located in `docs/report.tex`. To compile:
-
-```bash
-cd docs/
-pdflatex report.tex
-bibtex report
-pdflatex report.tex
-pdflatex report.tex
-```
 
 ## Dependencies
 
@@ -333,9 +320,8 @@ This project is created for educational purposes as part of the Machine Learning
 
 ## Authors
 
-- [Your Name(s)]
-- [Email(s)]
-- [Student ID(s)]
+Adam Bouafia  
+Email: adam.bouafia@student.univaq.it
 
 ## Acknowledgments
 
